@@ -26,9 +26,12 @@
   docker push shoppinpal/warehouse:production
   ```
 1. Pause Worker execution from IronWorker and make sure that the already running ones finish running.
-1. Click `redeploy` button for following services from the customer's stack (note its different from the stack for testing):
+1. Click `redeploy` button for following services from the customer's stack:
   1. warehouse-web
   1. warehouse-worker
+  1. NOTES:
+    1. a customer's stack and stackfile are separate from the generic `warehouse-stack` which is used for testing
+    2. a customer's stack is setup to deploy from the image tagged as`warehouse:production` so in this case we don't need to edit the stackfile.
 
 ## Rollback Procedure
 

@@ -6,13 +6,10 @@
     1. MAJOR version when you make incompatible API changes,
     1. MINOR version when you add functionality in a backwards-compatible manner, and
     1. PATCH version when you make backwards-compatible bug fixes.
-1. Build image for testing
-
-  ```
-  docker build -t shoppinpal/warehouse:staging-vx .
-  docker push shoppinpal/warehouse:staging-vx
-  ```
-  Redeploy `warehouse-stack` on `cloud.docker.com` with newly built image and test the application
+1. Prepare image for testing:
+  1. Build it: `docker build -t shoppinpal/warehouse:staging-vx .`
+  1. Push it to Docker Hub: `docker push shoppinpal/warehouse:staging-vx`
+  1. Redeploy `warehouse-stack` on `cloud.docker.com` with newly built image and test the application
 1. If the previous passes successfully - Tag image for production deployment:
 
   ```

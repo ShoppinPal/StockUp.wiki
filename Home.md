@@ -1,0 +1,48 @@
+## Deployment/Release Procedure
+
+1. Clone repository and switch to develop branch
+1. Versioning guidlines are from: http://semver.org/
+  1. Given a version number MAJOR.MINOR.PATCH, increment the:
+    1. MAJOR version when you make incompatible API changes,
+    1. MINOR version when you add functionality in a backwards-compatible manner, and
+    1. PATCH version when you make backwards-compatible bug fixes.
+1. Build image for testing
+
+  ```
+  docker build -t shoppinpal/warehouse:staging-vx .
+  docker push shoppinpal/warehouse:staging-vx
+  ```
+  Redeploy `warehouse-stack` on `cloud.docker.com` with newly built image and test the application
+1. If the previous passes successfully - Tag image for production deployment:
+
+  ```
+  docker  tag  shoppinpal/warehouse:staging-vx shoppinpal/warehouse:production-vx
+  docker push shoppinpal/warehouse:production-vx
+  docker push shoppinpal/warehouse:production-vx shoppinpal/warehouse:production 
+  docker push shoppinpal/warehouse:production
+  ```
+1. Pause Worker execution from IronWorker and make sure that the already running ones finish running.
+1. Click `redeploy` button for following services from the customer's stack (note its different from the stack for testing):
+  1. warehouse-web
+  1. warehouse-worker
+
+## Rollback Procedure
+
+1. Change `production` tag to the old image.
+  1. For example, suppose there are 2 tags with image name:
+
+    ```
+    shoppinpal/warehouse:production-v1.0
+    shoppinpal/warehouse:production-v1.1
+    ```
+    To rollback to previous version download both images to your system via docker pull as below
+
+    ```
+    docker pull shoppinpal/warehouse:production-v1.0 shoppinpal/warehouse:production-v1.1
+    docker tag shoppinpal/warehouse:production-v1.0 shoppinpal/warehouse:production
+    docker push shoppinpal/warehouse:production
+    ```
+1. Click redeploy button for following services from the customer's stack:
+  1. warehouse-web
+  1. warehouse-worker
+

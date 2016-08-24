@@ -9,7 +9,13 @@
 1. Prepare image for testing:
   1. Build it: `docker build -t shoppinpal/warehouse:staging-vx .`
   1. Push it to Docker Hub: `docker push shoppinpal/warehouse:staging-vx`
-  1. Point at the new image in the stackfile for `warehouse-stack` on `cloud.docker.com`: `image: 'shoppinpal/warehouse:staging-vx'`
+  1. Point at the new image in the stackfile for `warehouse-stack` on `cloud.docker.com`:
+    ```
+    web:
+      image: 'shoppinpal/warehouse:staging-1.1.1'
+    worker-web:
+      image: 'shoppinpal/warehouse:staging-v1.1.1'
+    ```
   1. Then redeploy `warehouse-stack` with newly built image and test the application
 1. If the previous passes successfully - Tag image for production deployment:
 

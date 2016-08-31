@@ -23,7 +23,7 @@
   ```
   docker  tag  shoppinpal/warehouse:staging-vx shoppinpal/warehouse:production-vx
   docker push shoppinpal/warehouse:production-vx
-  docker push shoppinpal/warehouse:production-vx shoppinpal/warehouse:production 
+  docker  tag shoppinpal/warehouse:production-vx shoppinpal/warehouse:production 
   docker push shoppinpal/warehouse:production
   ```
 1. Pause Worker execution from IronWorker and make sure that the already running ones finish running.

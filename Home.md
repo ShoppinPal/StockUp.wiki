@@ -50,6 +50,7 @@
     docker tag shoppinpal/warehouse:production-v1.0 shoppinpal/warehouse:production
     docker push shoppinpal/warehouse:production
     ```
+1. Pause Worker execution from IronWorker and make sure that the already running ones finish running.
 1. Click redeploy button for following services from the customer's stack:
   1. warehouse-web
   1. warehouse-worker

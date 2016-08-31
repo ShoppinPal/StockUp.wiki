@@ -10,6 +10,7 @@
   1. Build it: `docker build -t shoppinpal/warehouse:staging-vx .`
   1. Push it to Docker Hub: `docker push shoppinpal/warehouse:staging-vx`
   1. Point at the new image in the stackfile for `warehouse-stack` on `cloud.docker.com`:
+
     ```
     web:
       image: 'shoppinpal/warehouse:staging-1.1.1'

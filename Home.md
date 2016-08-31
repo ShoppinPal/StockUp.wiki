@@ -13,7 +13,7 @@
 
     ```
     web:
-      image: 'shoppinpal/warehouse:staging-1.1.1'
+      image: 'shoppinpal/warehouse:staging-v1.1.1'
     worker-web:
       image: 'shoppinpal/warehouse:staging-v1.1.1'
     ```

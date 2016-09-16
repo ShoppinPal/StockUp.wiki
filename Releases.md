@@ -1,3 +1,5 @@
+***Consult this too: https://github.com/ShoppinPal/warehouse/blob/feature/automate-build-process/docs/release-process.md***
+
 ## Deployment/Release Procedure
 
 1. Clone repository and switch to develop branch

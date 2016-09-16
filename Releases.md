@@ -1,15 +1,9 @@
 ***Consult this too: ***
 
-## Deployment/Release Procedure
+## Deployment/Release Procedure - Staging
 
 1. Clone repository and switch to develop branch
-1. Versioning is handled based on the steps given [here](https://github.com/ShoppinPal/warehouse/blob/feature/automate-build-process/docs/release-process.md)
-  1. As long as `package.json` has the correct `MAJOR.MINOR.PATCH-dev` set, there isn't anything to manipulate manually. Our only responsibility is to have `MAJOR.MINOR.PATCH-dev` set properly.
-  1. For personal understanding, generic background on versioning can be foudn here: http://semver.org/
-    1. Given a version number MAJOR.MINOR.PATCH, increment the:
-      1. MAJOR version when you make incompatible API changes,
-      1. MINOR version when you add functionality in a backwards-compatible manner, and
-      1. PATCH version when you make backwards-compatible bug fixes.
+1. Since your work is under development ... make sure `package.json` has the correct `MAJOR.MINOR.PATCH-dev` set, other than that there isn't anything to manipulate manually. Our only responsibility is to have `MAJOR.MINOR.PATCH-dev` set properly.
 1. Prepare image for testing:
   1. Build it: `docker build -t shoppinpal/warehouse:staging-vx .`
   1. Push it to Docker Hub: `docker push shoppinpal/warehouse:staging-vx`
@@ -21,8 +15,20 @@
     worker-web:
       image: 'shoppinpal/warehouse:staging-v1.1.1'
     ```
+  1. Pause Worker execution from IronWorker and make sure that the already running ones finish running.
   1. Then redeploy `warehouse-stack` with newly built image and test the application
-1. If the previous passes successfully - Tag image for production deployment:
+
+## Deployment/Release Procedure - Production
+
+1. Clone repository and switch to develop branch
+1. Versioning is handled based on the steps given [here](https://github.com/ShoppinPal/warehouse/blob/feature/automate-build-process/docs/release-process.md)
+  1. As long as `package.json` has the correct `MAJOR.MINOR.PATCH-dev` set, there isn't anything to manipulate manually. Our only responsibility is to have `MAJOR.MINOR.PATCH-dev` set properly.
+  1. For personal understanding, generic background on versioning can be foudn here: http://semver.org/
+    1. Given a version number MAJOR.MINOR.PATCH, increment the:
+      1. MAJOR version when you make incompatible API changes,
+      1. MINOR version when you add functionality in a backwards-compatible manner, and
+      1. PATCH version when you make backwards-compatible bug fixes.
+1. If the staging passes successfully - Tag image for production deployment:
 
   ```
   docker  tag  shoppinpal/warehouse:staging-vx shoppinpal/warehouse:production-vx

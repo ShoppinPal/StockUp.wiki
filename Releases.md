@@ -21,13 +21,7 @@
 ## Deployment/Release Procedure - Production
 
 1. Clone repository and switch to develop branch
-1. Versioning is handled based on the steps given [here](https://github.com/ShoppinPal/warehouse/blob/feature/automate-build-process/docs/release-process.md)
-  1. As long as `package.json` has the correct `MAJOR.MINOR.PATCH-dev` set, there isn't anything to manipulate manually. Our only responsibility is to have `MAJOR.MINOR.PATCH-dev` set properly.
-  1. For personal understanding, generic background on versioning can be foudn here: http://semver.org/
-    1. Given a version number MAJOR.MINOR.PATCH, increment the:
-      1. MAJOR version when you make incompatible API changes,
-      1. MINOR version when you add functionality in a backwards-compatible manner, and
-      1. PATCH version when you make backwards-compatible bug fixes.
+1. Do the steps for versioning outlined  [here](https://github.com/ShoppinPal/warehouse/blob/feature/automate-build-process/docs/release-process.md)
 1. If the staging passes successfully - Tag image for production deployment:
 
   ```
